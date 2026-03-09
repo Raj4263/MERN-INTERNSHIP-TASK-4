@@ -1,0 +1,154 @@
+/* Sidebar Container */
+.sidebar {
+  width: 260px;
+  background-color: #ffffff;
+  height: 100vh;
+  border-right: 1px solid #f1f5f9;
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 0;
+  padding: 1.5rem 0.75rem;
+  box-sizing: border-box;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* User Profile Section */
+.profileSection {
+  display: flex;
+  align-items: center;
+  padding: 0 0.75rem 1.5rem 0.75rem;
+  gap: 12px;
+  border-bottom: 1px solid #f8fafc;
+  margin-bottom: 1.5rem;
+}
+
+.userImage {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #4f46e5, #7c3aed);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 700;
+  font-size: 1.1rem;
+  box-shadow: 0 4px 6px -1px rgba(79, 70, 229, 0.2);
+}
+
+.userName {
+  font-weight: 600;
+  color: #0f172a;
+  font-size: 0.95rem;
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Add Task Button */
+.addButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 1.5rem;
+  padding: 12px;
+  background-color: #4f46e5;
+  color: white;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  border-radius: 10px;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 10px rgba(79, 70, 229, 0.15);
+}
+
+.addButton:hover {
+  background-color: #4338ca;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 15px rgba(79, 70, 229, 0.25);
+}
+
+/* Navigation List */
+.navList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  flex-grow: 1;
+}
+
+
+.navItem, .activeLink {
+  text-decoration: none !important; /* Forces removal of underlines */
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 14px;
+  margin: 4px 0;
+  color: #64748b;
+  font-size: 0.9rem;
+  font-weight: 500;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+}
+
+
+.navItem *, .activeLink * {
+  text-decoration: none !important;
+}
+
+.navItem:hover {
+  background-color: #f1f5f9;
+  color: #1e293b;
+  text-decoration: none;
+}
+
+.activeLink {
+  background-color: #eef2ff;
+  color: #4f46e5;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* Logout Button */
+.logoutBtn {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 14px;
+  margin-top: auto;
+  background: none;
+  border: none;
+  border-radius: 8px;
+  color: #94a3b8;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-transform: uppercase; 
+  letter-spacing: 0.05em;
+  transition: all 0.2s ease;
+}
+
+.logoutBtn:hover {
+  background-color: #fef2f2;
+  color: #ef4444;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+  .sidebar {
+    width: 80px;
+    padding: 1.5rem 0.5rem;
+  }
+
+  .userName, .addButton span, .navItem span, .activeLink span, .logoutBtn span {
+    display: none;
+  }
+
+  .profileSection, .addButton, .navItem, .activeLink, .logoutBtn {
+    justify-content: center;
+    padding: 12px;
+  }
+}

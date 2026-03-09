@@ -1,0 +1,236 @@
+/* Container & General Layout */
+.tasksContainer {
+  width: 100%; 
+  max-width: 100%; 
+  box-sizing: border-box; 
+  margin: 0; 
+  padding: 1.5rem; 
+  font-family: 'Inter', -apple-system, sans-serif;
+  overflow-x: hidden; 
+}
+
+.tasksTitle {
+  font-size: 2rem;
+  font-weight: 700;
+  margin: 0; 
+  margin-bottom: 2rem;
+  padding-top: 1rem; 
+  color: #1e293b;
+  text-align: left;
+}
+
+.tasksList {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+/* Task Card Styling */
+.taskCard {
+  padding: 1.5rem;
+  background-color: #ffffff; 
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  border-left: 6px solid #4f46e5; 
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+  transition: transform 0.2s, box-shadow 0.2s;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.taskCard:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  border-color: #cbd5e1;
+}
+
+.taskHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.taskHeader h3 {
+  margin: 0;
+  font-size: 1.25rem;
+  color: #0f172a;
+  font-weight: 700;
+}
+
+/* Action Buttons */
+.taskActions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.editBtn, .deleteBtn {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 8px;
+  color: #64748b;
+  display: flex;
+  align-items: center;
+  transition: all 0.2s;
+}
+
+.editBtn:hover { 
+  color: #4f46e5; 
+  background-color: #eef2ff;
+  border-color: #c7d2fe;
+}
+
+.deleteBtn:hover { 
+  color: #ef4444; 
+  background-color: #fef2f2;
+  border-color: #fecaca;
+}
+
+.taskCard p {
+  color: #475569;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* Deadline Badge Styling */
+.taskCard small {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 4px 12px;
+  background-color: #f1f5f9;
+  border-radius: 20px;
+  color: #475569; 
+  font-weight: 600;
+  font-size: 0.75rem;
+  width: fit-content;
+}
+
+/* Modal & Form Styling */
+.modalOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(15, 23, 42, 0.6); 
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999; 
+  padding: 20px;
+}
+
+.modal {
+  background: white;
+  padding: 2rem;
+  border-radius: 16px;
+  width: 100%;
+  max-width: 450px;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  animation: modalPop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes modalPop {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.modalHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.modalHeader h3 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0;
+}
+
+.closeBtn {
+  background: white;
+  border: none;
+  padding: 6px;
+  border-radius: 8px;
+  cursor: pointer;
+  color: #ef4444;
+  display: flex;
+}
+
+.closeBtn:hover {
+  background: #fef2f2;
+}
+
+.modalForm {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.modalForm label {
+  font-weight: 600;
+  font-size: 0.875rem;
+  color: #334155;
+  margin-bottom: -0.75rem; 
+}
+
+.modalForm input,
+.modalForm textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-family: inherit;
+  box-sizing: border-box; 
+  transition: all 0.2s;
+}
+
+.modalForm input:focus,
+.modalForm textarea:focus {
+  outline: none;
+  border-color: #4f46e5;
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+}
+
+.modalForm textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.submitBtn {
+  background: #4f46e5;
+  color: white;
+  padding: 14px;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+  margin-top: 0.5rem;
+}
+
+.submitBtn:hover {
+  background: #4338ca;
+}
+
+/* Mobile Responsive Breakpoints */
+@media (max-width: 640px) {
+  .tasksContainer {
+    padding: 1rem;
+  }
+  
+  .tasksTitle {
+    font-size: 1.5rem;
+  }
+
+  .modal {
+    padding: 1.5rem;
+  }
+}
